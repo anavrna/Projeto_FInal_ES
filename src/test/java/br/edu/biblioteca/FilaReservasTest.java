@@ -20,4 +20,11 @@ class FilaReservasTest {
         assertEquals(0, fila.tamanho());
         assertEquals(Optional.empty(), fila.proximo());
     }
+
+    // R2
+    @Test
+    void reservarAumentaOTamanho() {
+        fila.reservar("ana", TipoUsuario.ALUNO);
+        assertEquals(1, fila.tamanho());
+    }
 }
