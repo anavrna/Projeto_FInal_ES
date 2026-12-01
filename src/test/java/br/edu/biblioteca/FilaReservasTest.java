@@ -1,0 +1,23 @@
+package br.edu.biblioteca;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.util.Optional;
+
+import org.junit.jupiter.api.Test;
+
+/** Fase 3 (TDD): cada teste entrou ANTES do código que o faz passar. */
+class FilaReservasTest {
+
+    private final FilaReservas fila = new FilaReservas();
+
+    // R1
+    @Test
+    void filaNovaEstaVazia() {
+        assertEquals(0, fila.tamanho());
+        assertEquals(Optional.empty(), fila.proximo());
+    }
+}
