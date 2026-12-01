@@ -6,17 +6,25 @@ import java.util.Optional;
 
 public class FilaReservas {
 
+    private final List<String> professores = new ArrayList<>();
     private final List<String> fila = new ArrayList<>();
 
     public void reservar(String usuario, TipoUsuario tipo) {
-        fila.add(usuario);
+        if (tipo == TipoUsuario.PROFESSOR) {
+            professores.add(usuario);
+        } else {
+            fila.add(usuario);
+        }
     }
 
     public int tamanho() {
-        return fila.size();
+        return professores.size() + fila.size();
     }
 
     public Optional<String> proximo() {
+        if (!professores.isEmpty()) {
+            return Optional.of(professores.remove(0));
+        }
         if (fila.isEmpty()) {
             return Optional.empty();
         }
