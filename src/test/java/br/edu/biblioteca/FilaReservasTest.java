@@ -37,4 +37,15 @@ class FilaReservasTest {
         assertEquals(Optional.of("bia"), fila.proximo());
         assertEquals(0, fila.tamanho());
     }
+
+    // R3
+    @Test
+    void professoresFicamAFrenteDosAlunosEmOrdemDeChegada() {
+        fila.reservar("ana", TipoUsuario.ALUNO);
+        fila.reservar("prof1", TipoUsuario.PROFESSOR);
+        fila.reservar("prof2", TipoUsuario.PROFESSOR);
+        assertEquals(Optional.of("prof1"), fila.proximo());
+        assertEquals(Optional.of("prof2"), fila.proximo());
+        assertEquals(Optional.of("ana"), fila.proximo());
+    }
 }
