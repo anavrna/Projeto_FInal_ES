@@ -17,6 +17,9 @@ public class FilaReservas {
     }
 
     public Optional<String> proximo() {
-        return Optional.empty();
+        if (fila.isEmpty()) {
+            return Optional.empty();
+        }
+        return Optional.of(fila.remove(0));
     }
 }
