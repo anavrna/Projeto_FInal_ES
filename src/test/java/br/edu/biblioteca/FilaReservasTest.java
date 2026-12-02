@@ -96,5 +96,16 @@ class FilaReservasTest {
         assertEquals(1, fila.posicao("prof"));
         assertEquals(2, fila.posicao("ana"));
         assertEquals(0, fila.posicao("ze"));
-    }    
+    }
+    
+    // R8 (validação das entradas)
+    @Test
+    void usuarioNuloOuEmBrancoOuTipoNuloLancamExcecao() {
+        assertThrows(IllegalArgumentException.class, () -> fila.reservar(null, TipoUsuario.ALUNO));
+        assertThrows(IllegalArgumentException.class, () -> fila.reservar(" ", TipoUsuario.ALUNO));
+        assertThrows(IllegalArgumentException.class, () -> fila.reservar("ana", null));
+        assertThrows(IllegalArgumentException.class, () -> fila.posicao(null));
+        assertThrows(IllegalArgumentException.class, () -> fila.cancelar(""));
+    }
+    
 }
