@@ -55,4 +55,12 @@ class FilaReservasTest {
         assertThrows(IllegalStateException.class,
             () -> fila.reservar("vic", TipoUsuario.VISITANTE));
     }
+    
+    // R5
+    @Test
+    void usuarioNaoPodeEstarDuasVezesNaFila() {
+        fila.reservar("ana", TipoUsuario.ALUNO);
+        assertThrows(IllegalStateException.class,
+            () -> fila.reservar("ana", TipoUsuario.ALUNO));
+    }
 }
