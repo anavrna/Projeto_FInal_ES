@@ -78,4 +78,14 @@ class FilaReservasTest {
         assertThrows(IllegalStateException.class,
             () -> fila.reservar("prof", TipoUsuario.PROFESSOR));
     }
+
+    // R7
+    @Test
+    void cancelarRemoveEDevolveTrueOuFalseSeNaoEstava() {
+        fila.reservar("ana", TipoUsuario.ALUNO);
+        assertTrue(fila.cancelar("ana"));
+        assertEquals(0, fila.tamanho());
+        assertFalse(fila.cancelar("ana"));
+    }
+
 }
