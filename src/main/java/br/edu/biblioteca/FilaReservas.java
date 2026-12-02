@@ -17,6 +17,9 @@ public class FilaReservas {
         if (professores.contains(usuario) || alunos.contains(usuario)) {
             throw new IllegalStateException("usuário já está na fila");
         }
+        if (tamanho() >= 5) {
+            throw new IllegalStateException("fila cheia");
+        }
         if (tipo == TipoUsuario.PROFESSOR) {
             professores.add(usuario);
         } else {
