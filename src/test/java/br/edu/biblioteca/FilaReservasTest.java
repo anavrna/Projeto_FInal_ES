@@ -88,4 +88,13 @@ class FilaReservasTest {
         assertFalse(fila.cancelar("ana"));
     }
 
+    // R8
+    @Test
+    void posicaoComecaEmUmEZeroSeNaoEstaNaFila() {
+        fila.reservar("ana", TipoUsuario.ALUNO);
+        fila.reservar("prof", TipoUsuario.PROFESSOR);
+        assertEquals(1, fila.posicao("prof"));
+        assertEquals(2, fila.posicao("ana"));
+        assertEquals(0, fila.posicao("ze"));
+    }    
 }
