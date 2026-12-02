@@ -32,6 +32,16 @@ public class FilaReservas {
         return professores.size() + alunos.size();
     }
 
+    public int posicao(String usuario) {
+        if (professores.contains(usuario)) {
+            return professores.indexOf(usuario) + 1;
+        }
+        if (alunos.contains(usuario)) {
+            return professores.size() + alunos.indexOf(usuario) + 1;
+        }
+        return 0;
+    }
+
     public boolean cancelar(String usuario) {
         return professores.remove(usuario) || alunos.remove(usuario);
     }
