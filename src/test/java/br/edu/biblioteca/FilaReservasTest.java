@@ -48,4 +48,11 @@ class FilaReservasTest {
         assertEquals(Optional.of("prof2"), fila.proximo());
         assertEquals(Optional.of("ana"), fila.proximo());
     }
+
+    // R4
+    @Test
+    void visitanteNaoPodeReservar() {
+        assertThrows(IllegalStateException.class,
+            () -> fila.reservar("vic", TipoUsuario.VISITANTE));
+    }
 }
