@@ -7,6 +7,8 @@ import java.util.Optional;
 
 public class FilaReservas {
 
+    private static final int CAPACIDADE_MAXIMA = 5;
+
     private final List<String> professores = new ArrayList<>();
     private final List<String> alunos = new ArrayList<>();
 
@@ -14,10 +16,10 @@ public class FilaReservas {
         if (tipo == TipoUsuario.VISITANTE) {
             throw new IllegalStateException("visitante não pode reservar");
         }
-        if (professores.contains(usuario) || alunos.contains(usuario)) {
+        if (contem(usuario)) {
             throw new IllegalStateException("usuário já está na fila");
         }
-        if (tamanho() >= 5) {
+        if (tamanho() >= CAPACIDADE_MAXIMA) {
             throw new IllegalStateException("fila cheia");
         }
         if (tipo == TipoUsuario.PROFESSOR) {
@@ -39,5 +41,9 @@ public class FilaReservas {
             return Optional.of(alunos.remove(0));
         }
         return Optional.empty();
+    }
+
+    private boolean contem(String usuario) {
+        return professores.contains(usuario) || alunos.contains(usuario);
     }
 }
