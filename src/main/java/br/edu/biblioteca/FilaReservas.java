@@ -38,13 +38,8 @@ public class FilaReservas {
 
     public int posicao(String usuario) {
         validarUsuario(usuario);
-        if (professores.contains(usuario)) {
-            return professores.indexOf(usuario) + 1;
-        }
-        if (alunos.contains(usuario)) {
-            return professores.size() + alunos.indexOf(usuario) + 1;
-        }
-        return 0;
+        // indexOf devolve -1 quando não acha: -1 + 1 = 0
+        return ordemDaFila().indexOf(usuario) + 1;
     }
 
     public boolean cancelar(String usuario) {
@@ -60,6 +55,12 @@ public class FilaReservas {
             return Optional.of(alunos.remove(0));
         }
         return Optional.empty();
+    }
+
+    private List<String> ordemDaFila() {
+        List<String> ordem = new ArrayList<>(professores);
+        ordem.addAll(alunos);
+        return ordem;
     }
 
     private void validarUsuario(String usuario) {
