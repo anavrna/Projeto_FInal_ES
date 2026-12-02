@@ -1,4 +1,3 @@
-
 package br.edu.biblioteca;
 
 import java.util.ArrayList;
@@ -31,6 +30,10 @@ public class FilaReservas {
 
     public int tamanho() {
         return professores.size() + alunos.size();
+    }
+
+    public boolean cancelar(String usuario) {
+        return professores.remove(usuario) || alunos.remove(usuario);
     }
 
     public Optional<String> proximo() {
