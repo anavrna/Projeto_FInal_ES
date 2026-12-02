@@ -12,6 +12,10 @@ public class FilaReservas {
     private final List<String> alunos = new ArrayList<>();
 
     public void reservar(String usuario, TipoUsuario tipo) {
+        validarUsuario(usuario);
+        if (tipo == null) {
+            throw new IllegalArgumentException("tipo obrigatório");
+        }
         if (tipo == TipoUsuario.VISITANTE) {
             throw new IllegalStateException("visitante não pode reservar");
         }
@@ -33,6 +37,7 @@ public class FilaReservas {
     }
 
     public int posicao(String usuario) {
+        validarUsuario(usuario);
         if (professores.contains(usuario)) {
             return professores.indexOf(usuario) + 1;
         }
@@ -43,6 +48,7 @@ public class FilaReservas {
     }
 
     public boolean cancelar(String usuario) {
+        validarUsuario(usuario);
         return professores.remove(usuario) || alunos.remove(usuario);
     }
 
@@ -54,6 +60,12 @@ public class FilaReservas {
             return Optional.of(alunos.remove(0));
         }
         return Optional.empty();
+    }
+
+    private void validarUsuario(String usuario) {
+        if (usuario == null || usuario.isBlank()) {
+            throw new IllegalArgumentException("usuário obrigatório");
+        }
     }
 
     private boolean contem(String usuario) {
